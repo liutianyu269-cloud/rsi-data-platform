@@ -30,7 +30,7 @@ type Binding = { from: "case"; port: "fixtures" } | { from: "node"; nodeId: stri
 type Node = { id: string; skillId: string; input: Binding | null };
 type Workflow = { dataset: string; caseId: string; nodes: Node[] };
 const curated = [case1, case2, case3, case4, case5, case6, case7, case8, case9, case10] as Workflow[];
-const analysisUrl = "https://github.com/liutianyu269-cloud/research/blob/week4-skill-defense/week4/skill-benchmark/case1-10-analysis.md";
+const analysisUrl = "https://github.com/liutianyu269-cloud/rsi-data-workbench/blob/rsi-data-spring-boot/CASES.md";
 type Artifact = { path: string; bytes: number; sha256: string };
 type NodeTrace = {
   id: string; skillId: string; status: "passed" | "failed"; elapsedMs: number;
