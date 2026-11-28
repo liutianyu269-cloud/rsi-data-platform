@@ -43,4 +43,4 @@ npx --yes pnpm@10.34.9 exec next dev --webpack --hostname 127.0.0.1 --port 3105
 2. 点「载入人工编排并注册 Skill」。节点顺序和输入绑定会显示在编辑区，仍可调整或导出为同编号的 `caseN.json`。
 3. 点「运行工作流」，查看组合流程 ID、三个节点状态及产物。案例 8 应生成 `pdf_metadata.json`。
 
-前端的 [case1–case10.json](app/liutianyu-skill-lab/workflow/cases) 与后端登记的组合流和实跑记录逐题对应。每题的输入、人工调整和现象解释见[案例分析](https://github.com/liutianyu269-cloud/research/blob/week4-skill-defense/week4/skill-benchmark/case1-10-analysis.md)。
+前端的 [case1–case10.json](app/liutianyu-skill-lab/workflow/cases) 与后端登记的组合流和实跑记录逐题对应。每题的输入、人工调整和现象解释见[案例分析](https://github.com/liutianyu269-cloud/rsi-data-workbench/blob/rsi-data-spring-boot/CASES.md)。
