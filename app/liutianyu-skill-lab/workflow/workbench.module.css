@@ -62,6 +62,7 @@
 .grid { display: grid; grid-template-columns: minmax(280px, .92fr) minmax(0, 1.75fr); gap: 16px; align-items: start; }
 .panelHead { padding: 15px 17px; border-bottom: 1px solid var(--line); }
 .panelHead h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.nodeCount { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--muted); }
 .panelHead > span, .skill p { color: var(--muted); }
 .panelHead > span { font-size: 12px; }
 .catalog, .editor { padding: 14px; }

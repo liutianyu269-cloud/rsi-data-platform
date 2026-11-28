@@ -1,8 +1,17 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import styles from "./workbench.module.css";
+import case1 from "./cases/case1.json";
+import case2 from "./cases/case2.json";
+import case3 from "./cases/case3.json";
+import case4 from "./cases/case4.json";
+import case5 from "./cases/case5.json";
+import case6 from "./cases/case6.json";
+import case7 from "./cases/case7.json";
+import case8 from "./cases/case8.json";
+import case9 from "./cases/case9.json";
+import case10 from "./cases/case10.json";
 
 const api = (process.env.NEXT_PUBLIC_LTY_WORKFLOW_BACKEND ?? process.env.NEXT_PUBLIC_LTY_SKILL_BACKEND ?? "http://127.0.0.1:33479") + "/api/skill-lab/v2";
 const savedKey = "liutianyu-skill-lab-v2-workflow";
@@ -20,6 +29,8 @@ type Catalog = { datasets: Dataset[]; skills: Skill[]; registrations: Record<str
 type Binding = { from: "case"; port: "fixtures" } | { from: "node"; nodeId: string; port: "artifact" };
 type Node = { id: string; skillId: string; input: Binding | null };
 type Workflow = { dataset: string; caseId: string; nodes: Node[] };
+const curated = [case1, case2, case3, case4, case5, case6, case7, case8, case9, case10] as Workflow[];
+const analysisUrl = "https://github.com/liutianyu269-cloud/rsi-data-workbench/blob/rsi-data-spring-boot/CASES.md";
 type Artifact = { path: string; bytes: number; sha256: string };
 type NodeTrace = {
   id: string; skillId: string; status: "passed" | "failed"; elapsedMs: number;
@@ -86,6 +97,7 @@ export default function WorkflowWorkbench() {
   const [fault, setFault] = useState("");
   const dataset = catalog?.datasets.find((item) => item.dataset === workflow.dataset);
   const fixture = dataset?.cases.find((item) => item.id === workflow.caseId);
+  const curatedIndex = curated.findIndex((item) => item.dataset === workflow.dataset && item.caseId === workflow.caseId);
   const inputSkill = catalog?.skills.find((item) => item.id === fixture?.skillId);
   const visibleSkills = [...(dataset?.skills ?? []), ...(catalog?.skills.filter((skill) => !skill.script) ?? [])];
   const ports: Port[] = inputSkill
@@ -166,14 +178,36 @@ export default function WorkflowWorkbench() {
     replaceWorkflow({ ...workflow, nodes: workflow.nodes.map((node) => node.id === nodeId ? { ...node, input } : node) });
   }
 
+  async function changeRegistration(skillId: string, action: Action) {
+    const state = await request<Registration>("/registry/" + encodeURIComponent(skillId), "PUT", { action });
+    setCatalog((previous) => previous && { ...previous, registrations: { ...previous.registrations, [skillId]: state } });
+  }
+
   async function registry(skill: Skill, action: Action) {
     setBusy(skill.id);
     setFault("");
     setNotice("");
     try {
-      const state = await request<Registration>("/registry/" + encodeURIComponent(skill.id), "PUT", { action });
-      setCatalog((previous) => previous && { ...previous, registrations: { ...previous.registrations, [skill.id]: state } });
+      await changeRegistration(skill.id, action);
       setNotice(skill.title + " · " + actionLabels[action] + "完成");
+    } catch (error) {
+      setFault(errorText(error));
+    } finally {
+      setBusy("");
+    }
+  }
+
+  async function loadCuratedCase() {
+    const preset = curated[curatedIndex];
+    if (!preset || !catalog) return;
+    replaceWorkflow(preset);
+    setBusy("preset");
+    try {
+      const required = new Set(preset.nodes.map((node) => node.skillId));
+      for (const skillId of required) {
+        if (!catalog.registrations[skillId]?.loaded) await changeRegistration(skillId, "register");
+      }
+      setNotice("已载入案例 " + (curatedIndex + 1) + " 的人工编排，可以编辑或直接运行。");
     } catch (error) {
       setFault(errorText(error));
     } finally {
@@ -196,7 +230,7 @@ export default function WorkflowWorkbench() {
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
     link.href = url;
-    link.download = workflow.caseId + "-workflow.json";
+    link.download = curatedIndex >= 0 ? "case" + (curatedIndex + 1) + ".json" : workflow.caseId + "-workflow.json";
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
@@ -221,7 +255,7 @@ export default function WorkflowWorkbench() {
         <div className={styles.barInner}>
           <div className={styles.identity}><span aria-hidden="true">S</span> Skill 工作台 <small>刘添予</small></div>
           <div className={styles.barActions}>
-            <Link href="/liutianyu-skill-lab">原题复评记录</Link>
+            <a href={analysisUrl}>10 条案例分析</a>
             <button type="button" onClick={() => void refresh()} disabled={Boolean(busy)}>刷新目录</button>
           </div>
         </div>
@@ -230,7 +264,7 @@ export default function WorkflowWorkbench() {
         <section className={styles.heading} aria-labelledby="lab-title">
           <div>
             <h1 id="lab-title">人工编排</h1>
-            <p>选择场景，从目录装配 Skill，再按节点连接输入与产物。</p>
+            <p>选择一个案例，载入已调整的编排，查看各节点的输入和产物。</p>
           </div>
           <span className={styles.connection} data-online={Boolean(catalog)}><i />{catalog ? "课程后端已连接" : "等待课程后端"}</span>
         </section>
@@ -250,9 +284,12 @@ export default function WorkflowWorkbench() {
           <div>
             <label htmlFor="lab-case">回归场景</label>
             <select id="lab-case" disabled={!dataset?.cases.length || Boolean(busy)} value={workflow.caseId}
-              onChange={(event) => replaceWorkflow({ ...workflow, caseId: event.target.value })}>
+              onChange={(event) => replaceWorkflow({ ...workflow, caseId: event.target.value, nodes: [] })}>
               {!dataset?.cases.length && <option value="">等待场景</option>}
-              {dataset?.cases.map((item) => <option key={item.id} value={item.id}>{item.id} · {item.title}</option>)}
+              {dataset?.cases.map((item) => {
+                const number = curated.findIndex((preset) => preset.dataset === workflow.dataset && preset.caseId === item.id) + 1;
+                return <option key={item.id} value={item.id}>{number ? "案例 " + number + " · " : ""}{item.id} · {item.title}</option>;
+              })}
             </select>
           </div>
           {fixture && <div className={styles.expected}><span>预期产物</span><code>{fixture.expectedOutput}</code></div>}
@@ -292,7 +329,12 @@ export default function WorkflowWorkbench() {
             </div>
           </section>
           <section className={styles.panel} aria-labelledby="workflow-nodes">
-            <header className={styles.panelHead}><h2 id="workflow-nodes">工作流</h2><span>{workflow.nodes.length} 个节点</span></header>
+            <header className={styles.panelHead}>
+              <h2 id="workflow-nodes">工作流 <span className={styles.nodeCount}>{workflow.nodes.length} 个节点</span></h2>
+              {curatedIndex >= 0 && <button type="button" onClick={() => void loadCuratedCase()} disabled={Boolean(busy)}>
+                {busy === "preset" ? "正在注册…" : "载入人工编排并注册 Skill"}
+              </button>}
+            </header>
             <div className={styles.editor}>
               {fixture && <div className={styles.source}>
                 <span className={styles.portMark} aria-hidden="true">↳</span>
