@@ -1,0 +1,905 @@
+[
+  {
+    "dataset": "gittaskbench",
+    "id": "Eparse_02",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "29448d74-9f6e-40b1-b06c-a72de78165b2",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "Eparse_02",
+          "nodes": [
+            {
+              "id": "node-parse-workbook",
+              "skillId": "parse-workbook",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-eparse",
+              "skillId": "gtb-excel-eparse",
+              "input": {
+                "from": "node",
+                "nodeId": "node-parse-workbook",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-check-jsonl",
+              "skillId": "check-cell-jsonl",
+              "input": {
+                "from": "node",
+                "nodeId": "node-eparse",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify",
+              "skillId": "verify-expected-artifact",
+              "input": {
+                "from": "node",
+                "nodeId": "node-check-jsonl",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "6254cecb-7793-432a-b65d-53e6fba89953",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "Eparse_02",
+          "nodes": [
+            {
+              "id": "node-parse-workbook",
+              "skillId": "parse-workbook",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-gtb-excel-eparse",
+              "skillId": "gtb-excel-eparse",
+              "input": {
+                "from": "node",
+                "nodeId": "node-parse-workbook",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-check-cell-jsonl",
+              "skillId": "check-cell-jsonl",
+              "input": {
+                "from": "node",
+                "nodeId": "node-gtb-excel-eparse",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "Eparse_03",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "52f58c35-e952-41f8-b6a2-de82e48691bb",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "Eparse_03",
+          "nodes": [
+            {
+              "id": "node-parse-workbook",
+              "skillId": "parse-workbook",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-gtb-excel-workbook-json",
+              "skillId": "gtb-excel-workbook-json",
+              "input": {
+                "from": "node",
+                "nodeId": "node-parse-workbook",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-gtb-verify-eparse-03",
+              "skillId": "gtb-verify-eparse-03",
+              "input": {
+                "from": "node",
+                "nodeId": "node-gtb-excel-workbook-json",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "d67cfe05-4a2e-4488-a9dd-ec857ce2eb99",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "Eparse_03",
+          "nodes": [
+            {
+              "id": "node-inspect",
+              "skillId": "gtb-inspect-eparse-03",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-parse",
+              "skillId": "parse-workbook",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-export",
+              "skillId": "gtb-excel-workbook-json",
+              "input": {
+                "from": "node",
+                "nodeId": "node-parse",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify",
+              "skillId": "gtb-verify-eparse-03",
+              "input": {
+                "from": "node",
+                "nodeId": "node-export",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "NeuroKit_02",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "7e6779f4-79d6-4814-8d53-b9ae589a242c",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "NeuroKit_02",
+          "nodes": [
+            {
+              "id": "node-identify-signal",
+              "skillId": "identify-signal",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-neurokit-signals",
+              "skillId": "gtb-neurokit-signals",
+              "input": {
+                "from": "node",
+                "nodeId": "node-identify-signal",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-check-signal-csv",
+              "skillId": "check-signal-csv",
+              "input": {
+                "from": "node",
+                "nodeId": "node-neurokit-signals",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify-expected",
+              "skillId": "verify-expected-artifact",
+              "input": {
+                "from": "node",
+                "nodeId": "node-check-signal-csv",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "8f0d0496-3f03-4c52-b7f3-baf880717f88",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "NeuroKit_02",
+          "nodes": [
+            {
+              "id": "node-identify-signal",
+              "skillId": "identify-signal",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-neurokit-signals",
+              "skillId": "gtb-neurokit-signals",
+              "input": {
+                "from": "node",
+                "nodeId": "node-identify-signal",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-check-signal-csv",
+              "skillId": "check-signal-csv",
+              "input": {
+                "from": "node",
+                "nodeId": "node-neurokit-signals",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "Trafilatura_01",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "9b5ea0d4-7e59-498e-bf85-0c2bb3edc2a0",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "Trafilatura_01",
+          "nodes": [
+            {
+              "id": "node-inspect",
+              "skillId": "gtb-inspect-trafilatura-01",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-extract",
+              "skillId": "gtb-web-article",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify",
+              "skillId": "gtb-verify-trafilatura-01",
+              "input": {
+                "from": "node",
+                "nodeId": "node-extract",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "0fcdb407-3425-4624-85cd-72753563c8b2",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "Trafilatura_01",
+          "nodes": [
+            {
+              "id": "node-inspect",
+              "skillId": "gtb-inspect-trafilatura-01",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-extract",
+              "skillId": "gtb-web-article",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify",
+              "skillId": "gtb-verify-trafilatura-01",
+              "input": {
+                "from": "node",
+                "nodeId": "node-extract",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "PDFPlumber_02",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "60d1a326-7552-4b36-b314-5955d072b9bf",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "PDFPlumber_02",
+          "nodes": [
+            {
+              "id": "node-inspect-pdf",
+              "skillId": "gtb-inspect-pdfplumber-02",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-extract-tables",
+              "skillId": "gtb-pdfplumber-tables",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect-pdf",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify-tables",
+              "skillId": "gtb-verify-pdfplumber-02",
+              "input": {
+                "from": "node",
+                "nodeId": "node-extract-tables",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "6c5cf9b8-8cc9-4bd6-ad1e-3a2d2a0d0f23",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "PDFPlumber_02",
+          "nodes": [
+            {
+              "id": "node-inspect-pdf",
+              "skillId": "gtb-inspect-pdfplumber-02",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-extract-tables",
+              "skillId": "gtb-pdfplumber-tables",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect-pdf",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify-tables",
+              "skillId": "gtb-verify-pdfplumber-02",
+              "input": {
+                "from": "node",
+                "nodeId": "node-extract-tables",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "PyPDF2_02",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 2,
+        "runId": "c716de10-290b-49f2-93a9-bd15a069aa35",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "PyPDF2_02",
+          "nodes": [
+            {
+              "id": "node-1",
+              "skillId": "gtb-inspect-pdf-pages",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-2",
+              "skillId": "pypdf-page-operations",
+              "input": {
+                "from": "node",
+                "nodeId": "node-1",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-3",
+              "skillId": "gtb-verify-pypdf2-02",
+              "input": {
+                "from": "node",
+                "nodeId": "node-2",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-4",
+              "skillId": "verify-expected-artifact",
+              "input": {
+                "from": "node",
+                "nodeId": "node-3",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "85c9cb55-1cc8-4d1b-9d80-f57b79a473fe",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "PyPDF2_02",
+          "nodes": [
+            {
+              "id": "node-inspect-pdf",
+              "skillId": "gtb-inspect-pdf-pages",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-split-pages",
+              "skillId": "pypdf-page-operations",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect-pdf",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify-pages",
+              "skillId": "gtb-verify-pypdf2-02",
+              "input": {
+                "from": "node",
+                "nodeId": "node-split-pages",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "Faker_03",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "3054dacb-f794-465d-bdc4-862055b78e4c",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "Faker_03",
+          "nodes": [
+            {
+              "id": "node-inspect",
+              "skillId": "gtb-inspect-faker-03",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-faker",
+              "skillId": "gtb-faker-text",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify",
+              "skillId": "gtb-verify-faker-03",
+              "input": {
+                "from": "node",
+                "nodeId": "node-faker",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-check",
+              "skillId": "verify-expected-artifact",
+              "input": {
+                "from": "node",
+                "nodeId": "node-verify",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "1e2f8281-62fb-49e7-b639-637126f77a8c",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "Faker_03",
+          "nodes": [
+            {
+              "id": "node-inspect",
+              "skillId": "gtb-inspect-faker-03",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-faker",
+              "skillId": "gtb-faker-text",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify",
+              "skillId": "gtb-verify-faker-03",
+              "input": {
+                "from": "node",
+                "nodeId": "node-faker",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "NeuroKit_01",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "f52a572a-85fb-45bd-9e2a-a7f1b4fc1ed1",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "NeuroKit_01",
+          "nodes": [
+            {
+              "id": "node-inspect",
+              "skillId": "gtb-inspect-neurokit-01",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-extract",
+              "skillId": "gtb-neurokit-scr-events",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify",
+              "skillId": "gtb-verify-neurokit-01",
+              "input": {
+                "from": "node",
+                "nodeId": "node-extract",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 3,
+        "runId": "42a279b4-f54c-420a-ad4f-2af6528c8107",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "NeuroKit_01",
+          "nodes": [
+            {
+              "id": "node-inspect-eda",
+              "skillId": "gtb-inspect-neurokit-01",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-scr-events",
+              "skillId": "gtb-neurokit-scr-events",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect-eda",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify-scr",
+              "skillId": "gtb-verify-neurokit-01",
+              "input": {
+                "from": "node",
+                "nodeId": "node-scr-events",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "gittaskbench",
+    "id": "PDFPlumber_03",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "bff6fb03-18cd-4f15-b5f3-b91b1fcedcd3",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "PDFPlumber_03",
+          "nodes": [
+            {
+              "id": "node-inspect-pdf",
+              "skillId": "gtb-inspect-pdfplumber-03",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-extract-emails",
+              "skillId": "gtb-pdfplumber-emails",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect-pdf",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify-emails",
+              "skillId": "gtb-verify-pdfplumber-03",
+              "input": {
+                "from": "node",
+                "nodeId": "node-extract-emails",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-check-artifact",
+              "skillId": "verify-expected-artifact",
+              "input": {
+                "from": "node",
+                "nodeId": "node-verify-emails",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "c486d642-6c8e-4a43-97ee-f7c89dce2d87",
+        "workflow": {
+          "dataset": "gittaskbench",
+          "caseId": "PDFPlumber_03",
+          "nodes": [
+            {
+              "id": "node-inspect-pdf",
+              "skillId": "gtb-inspect-pdfplumber-03",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-extract-emails",
+              "skillId": "gtb-pdfplumber-emails",
+              "input": {
+                "from": "node",
+                "nodeId": "node-inspect-pdf",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify-emails",
+              "skillId": "gtb-verify-pdfplumber-03",
+              "input": {
+                "from": "node",
+                "nodeId": "node-extract-emails",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "dataset": "skillgenbench",
+    "id": "PyPDF2_gtb03",
+    "trials": [
+      {
+        "group": "free",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "3772efbd-9e68-485c-b920-d0c61c149393",
+        "workflow": {
+          "dataset": "skillgenbench",
+          "caseId": "PyPDF2_gtb03",
+          "nodes": [
+            {
+              "id": "node-parse-pdf",
+              "skillId": "parse-pdf",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-pdf-inspect",
+              "skillId": "pdf-inspect",
+              "input": {
+                "from": "node",
+                "nodeId": "node-parse-pdf",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-check-metadata",
+              "skillId": "check-metadata-json",
+              "input": {
+                "from": "node",
+                "nodeId": "node-pdf-inspect",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-verify-artifact",
+              "skillId": "verify-expected-artifact",
+              "input": {
+                "from": "node",
+                "nodeId": "node-check-metadata",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "group": "guided",
+        "score": 1,
+        "stop": "已交付",
+        "requests": 1,
+        "runId": "8e5f64bf-ec5d-4da8-a1bd-1225a5e16f41",
+        "workflow": {
+          "dataset": "skillgenbench",
+          "caseId": "PyPDF2_gtb03",
+          "nodes": [
+            {
+              "id": "node-parse-pdf",
+              "skillId": "parse-pdf",
+              "input": {
+                "from": "case",
+                "port": "fixtures"
+              }
+            },
+            {
+              "id": "node-pdf-inspect",
+              "skillId": "pdf-inspect",
+              "input": {
+                "from": "node",
+                "nodeId": "node-parse-pdf",
+                "port": "artifact"
+              }
+            },
+            {
+              "id": "node-check-metadata",
+              "skillId": "check-metadata-json",
+              "input": {
+                "from": "node",
+                "nodeId": "node-pdf-inspect",
+                "port": "artifact"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

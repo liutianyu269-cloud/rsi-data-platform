@@ -1,5 +1,9 @@
 # rsi-data-platform
 
+## 任务三 · 工作台复现一题
+
+先启动本机课程后端（默认 33479），再按下文启动前端（3105）。在 [工作台](http://127.0.0.1:3105/liutianyu-skill-lab/workflow) 选择 GitTaskBench、Eparse_02。页面展示自由编排和人工经验干预的原评分、请求数及正式运行编号。点击“载入人工经验干预流程”，再点击“运行工作流”，可查看新执行的三个节点及 JSON Lines 产物。两组正式试验此题均得 1 分。浏览、载入及回放均不调用模型；后端任务三说明中的 `experiment.py` 会调用付费模型。历史评分由后端 `export_workbench.py` 从正式试次结果导出。
+
 第四周论文组 Skill 人工编排工作台。基于课程 [rsi-skill-platform](https://github.com/ymxiong/rsi-skill-platform) 的 `ff97757`。工作台连接 [rsi-data-spring-boot](https://github.com/liutianyu269-cloud/rsi-data-spring-boot)，支持注册、撤销、重载 Skill，手动排序、绑定节点输入，运行组合流程并查看产物。
 
 | 仓库 | 内容 |

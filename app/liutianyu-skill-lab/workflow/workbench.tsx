@@ -12,6 +12,7 @@ import case7 from "./cases/case7.json";
 import case8 from "./cases/case8.json";
 import case9 from "./cases/case9.json";
 import case10 from "./cases/case10.json";
+import experiment from "./task3-results.json";
 
 const api = (process.env.NEXT_PUBLIC_LTY_WORKFLOW_BACKEND ?? process.env.NEXT_PUBLIC_LTY_SKILL_BACKEND ?? "http://127.0.0.1:33479") + "/api/skill-lab/v2";
 const savedKey = "liutianyu-skill-lab-v2-workflow";
@@ -29,6 +30,9 @@ type Catalog = { datasets: Dataset[]; skills: Skill[]; registrations: Record<str
 type Binding = { from: "case"; port: "fixtures" } | { from: "node"; nodeId: string; port: "artifact" };
 type Node = { id: string; skillId: string; input: Binding | null };
 type Workflow = { dataset: string; caseId: string; nodes: Node[] };
+type Trial = { group: string; score: number | null; stop: string; requests: number; runId: string | null; workflow: Workflow | null };
+type ExperimentCase = { dataset: string; id: string; trials: Trial[] };
+const task3 = experiment as ExperimentCase[];
 const curated = [case1, case2, case3, case4, case5, case6, case7, case8, case9, case10] as Workflow[];
 const analysisUrl = "https://github.com/liutianyu269-cloud/rsi-data-workbench/blob/rsi-data-spring-boot/CASES.md";
 type Artifact = { path: string; bytes: number; sha256: string };
@@ -97,6 +101,7 @@ export default function WorkflowWorkbench() {
   const [fault, setFault] = useState("");
   const dataset = catalog?.datasets.find((item) => item.dataset === workflow.dataset);
   const fixture = dataset?.cases.find((item) => item.id === workflow.caseId);
+  const experimentCase = task3.find((item) => item.dataset === workflow.dataset && item.id === workflow.caseId);
   const curatedIndex = curated.findIndex((item) => item.dataset === workflow.dataset && item.caseId === workflow.caseId);
   const inputSkill = catalog?.skills.find((item) => item.id === fixture?.skillId);
   const visibleSkills = [...(dataset?.skills ?? []), ...(catalog?.skills.filter((skill) => !skill.script) ?? [])];
@@ -197,8 +202,7 @@ export default function WorkflowWorkbench() {
     }
   }
 
-  async function loadCuratedCase() {
-    const preset = curated[curatedIndex];
+  async function loadPreset(preset: Workflow, message: string) {
     if (!preset || !catalog) return;
     replaceWorkflow(preset);
     setBusy("preset");
@@ -207,12 +211,16 @@ export default function WorkflowWorkbench() {
       for (const skillId of required) {
         if (!catalog.registrations[skillId]?.loaded) await changeRegistration(skillId, "register");
       }
-      setNotice("已载入案例 " + (curatedIndex + 1) + " 的人工编排，可以编辑或直接运行。");
+      setNotice(message);
     } catch (error) {
       setFault(errorText(error));
     } finally {
       setBusy("");
     }
+  }
+
+  function loadCuratedCase() {
+    return loadPreset(curated[curatedIndex], "已载入案例 " + (curatedIndex + 1) + " 的人工编排，可以编辑或直接运行。");
   }
 
   function save() {
@@ -294,6 +302,18 @@ export default function WorkflowWorkbench() {
           </div>
           {fixture && <div className={styles.expected}><span>预期产物</span><code>{fixture.expectedOutput}</code></div>}
         </section>
+        {experimentCase && <section className={styles.panel} aria-label="任务三正式评分">
+          <header className={styles.panelHead}><h2>任务三 · 正式评分</h2></header>
+          {experimentCase.trials.map((trial) => {
+            const label = trial.group === "free" ? "自由编排" : "人工经验干预";
+            return <p key={trial.group}>
+              <strong>{label}</strong>　原评分 {trial.score ?? "未评分"}　·　{trial.stop}　·　{trial.requests} 次请求　
+              {trial.workflow && <button type="button" disabled={Boolean(busy)}
+                onClick={() => trial.workflow && void loadPreset(trial.workflow, "已载入" + label + "流程。再次运行只执行原子 Skill，不调用模型。")}>载入{label}流程</button>}
+              {trial.runId && <small>　运行记录 {trial.runId}</small>}
+            </p>;
+          })}
+        </section>}
         <div className={styles.grid}>
           <section className={styles.panel} aria-labelledby="skill-list">
             <header className={styles.panelHead}><h2 id="skill-list">Skill 目录</h2><span>{visibleSkills.length} 项</span></header>
