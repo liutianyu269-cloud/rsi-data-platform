@@ -2,6 +2,8 @@
 
 ## 任务三 · 工作台复现一题
 
+本轮题库、原生流程、十题对照报告和结构检索拓展均汇总在[后端任务三入口](https://github.com/liutianyu269-cloud/rsi-data-spring-boot/tree/task3-llm-orchestration/work/skill-lab-v2/task3)。复现本轮时，前后端都切到 `task3-llm-orchestration` 分支。
+
 先启动本机课程后端（默认 33479），再按下文启动前端（3105）。在 [工作台](http://127.0.0.1:3105/liutianyu-skill-lab/workflow) 选择 GitTaskBench、Eparse_02。页面展示自由编排和人工经验干预的原评分、请求数及正式运行编号。点击“载入人工经验干预流程”，再点击“运行工作流”，可查看新执行的三个节点及 JSON Lines 产物。两组正式试验此题均得 1 分。浏览、载入及回放均不调用模型；后端任务三说明中的 `experiment.py` 会调用付费模型。历史评分由后端 `export_workbench.py` 从正式试次结果导出。
 
 第四周论文组 Skill 人工编排工作台。基于课程 [rsi-skill-platform](https://github.com/ymxiong/rsi-skill-platform) 的 `ff97757`。工作台连接 [rsi-data-spring-boot](https://github.com/liutianyu269-cloud/rsi-data-spring-boot)，支持注册、撤销、重载 Skill，手动排序、绑定节点输入，运行组合流程并查看产物。
@@ -17,12 +19,12 @@
 在 PowerShell 中选一个空的项目父目录，克隆下面三个仓库，三个目录并排放置。
 
 ```powershell
-git clone https://github.com/liutianyu269-cloud/rsi-data-spring-boot.git
-git clone https://github.com/liutianyu269-cloud/rsi-data-platform.git
+git clone --branch task3-llm-orchestration https://github.com/liutianyu269-cloud/rsi-data-spring-boot.git
+git clone --branch task3-llm-orchestration https://github.com/liutianyu269-cloud/rsi-data-platform.git
 git clone https://github.com/liutianyu269-cloud/rsi-data-visual.git
 ```
 
-先按[后端 README](https://github.com/liutianyu269-cloud/rsi-data-spring-boot#windows-从源码启动)在另一个 PowerShell 窗口启动后端。回到项目父目录，使用 nvm 安装和切换 Node.js 24，再构建编排框架并启动前端。Windows 需要先安装 nvm-windows。
+先按[后端 README](https://github.com/liutianyu269-cloud/rsi-data-spring-boot/tree/task3-llm-orchestration#windows-从源码启动)在另一个 PowerShell 窗口启动后端。回到项目父目录，使用 nvm 安装和切换 Node.js 24，再构建编排框架并启动前端。Windows 需要先安装 nvm-windows。
 
 ```powershell
 nvm install 24.18.0
